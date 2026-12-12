@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+:root {
+  --bg-table: #0C1A1E;
+  --surface: #122329;
+  --surface-elevated: #182D34;
+  --text-primary: #F4F1EA;
+  --text-muted: #A5B8BE;
+  --accent-gold: #E4A827;
+  --board-ivory: #F6F2E8;
+  --color-red: #D6323C;
+  --color-green: #169859;
+  --color-yellow: #E09F15;
+  --color-blue: #1E66D0;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-table: #0C1A1E;
+  --color-surface: #122329;
+  --color-surface-elevated: #182D34;
+  --color-text-primary: #F4F1EA;
+  --color-text-muted: #A5B8BE;
+  --color-accent-gold: #E4A827;
+  --color-board-ivory: #F6F2E8;
+  --color-ludo-red: #D6323C;
+  --color-ludo-green: #169859;
+  --color-ludo-yellow: #E09F15;
+  --color-ludo-blue: #1E66D0;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-table);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

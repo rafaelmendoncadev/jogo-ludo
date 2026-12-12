@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": [
+    "src/types/**/*",
+    "src/game-rules/**/*",
+    "src/game-engine/**/*",
+    "src/ai/**/*",
+    "src/database/**/*",
+    "src/services/**/*",
+    "src/api/server.ts",
+    "src/api/routes/**/*",
+    "scripts/**/*"
+  ]
+}

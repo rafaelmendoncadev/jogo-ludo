@@ -1,0 +1,35 @@
+# Dependencias e builds
+node_modules/
+build/
+*.tsbuildinfo
+
+# Bancos de dados locais e backups pessoais
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Instaladores binarios locais (publicados em GitHub Releases)
+dist/linux/*.deb
+dist/android/*.apk
+
+# Android build e assets web sincronizados
+android/.gradle/
+android/app/build/
+android/build/
+android/app/src/main/assets/web/
+android/local.properties
+
+# Chaves e credenciais
+*.jks
+*.keystore
+signing.properties
+.env
+.env.*
+
+# Logs e arquivos temporarios
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

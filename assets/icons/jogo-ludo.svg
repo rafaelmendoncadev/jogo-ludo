@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142930"/>
+      <stop offset="100%" stop-color="#091417"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5C754"/>
+      <stop offset="100%" stop-color="#C98A15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded slate badge -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="14"/>
+
+  <!-- Inner classic ivory Ludo board -->
+  <rect x="68" y="68" width="376" height="376" rx="44" fill="#F6F2E8" stroke="#D8D0BE" stroke-width="6"/>
+
+  <!-- Four corner bases -->
+  <rect x="84" y="84" width="136" height="136" rx="22" fill="#D6323C"/>
+  <rect x="292" y="84" width="136" height="136" rx="22" fill="#169859"/>
+  <rect x="292" y="292" width="136" height="136" rx="22" fill="#E09F15"/>
+  <rect x="84" y="292" width="136" height="136" rx="22" fill="#1E66D0"/>
+
+  <!-- White inner yard discs -->
+  <rect x="108" y="108" width="88" height="88" rx="16" fill="#FFFDF8" fill-opacity="0.94"/>
+  <rect x="316" y="108" width="88" height="88" rx="16" fill="#FFFDF8" fill-opacity="0.94"/>
+  <rect x="316" y="316" width="88" height="88" rx="16" fill="#FFFDF8" fill-opacity="0.94"/>
+  <rect x="108" y="316" width="88" height="88" rx="16" fill="#FFFDF8" fill-opacity="0.94"/>
+
+  <!-- Enameled game pieces inside each base -->
+  <circle cx="152" cy="152" r="24" fill="#D6323C" stroke="#FFFFFF" stroke-width="6"/>
+  <circle cx="360" cy="152" r="24" fill="#169859" stroke="#FFFFFF" stroke-width="6"/>
+  <circle cx="360" cy="360" r="24" fill="#E09F15" stroke="#FFFFFF" stroke-width="6"/>
+  <circle cx="152" cy="360" r="24" fill="#1E66D0" stroke="#FFFFFF" stroke-width="6"/>
+
+  <!-- Home stretch strips -->
+  <rect x="100" y="242" width="112" height="28" rx="6" fill="#D6323C"/>
+  <rect x="242" y="100" width="28" height="112" rx="6" fill="#169859"/>
+  <rect x="300" y="242" width="112" height="28" rx="6" fill="#E09F15"/>
+  <rect x="242" y="300" width="28" height="112" rx="6" fill="#1E66D0"/>
+
+  <!-- Center 4-color finish diamond -->
+  <polygon points="212,212 256,256 212,300" fill="#D6323C"/>
+  <polygon points="212,212 300,212 256,256" fill="#169859"/>
+  <polygon points="300,212 300,300 256,256" fill="#E09F15"/>
+  <polygon points="212,300 256,256 300,300" fill="#1E66D0"/>
+  <rect x="212" y="212" width="88" height="88" rx="10" fill="none" stroke="#0C1A1E" stroke-width="6"/>
+
+  <!-- Center gold star/crown medallion -->
+  <circle cx="256" cy="256" r="18" fill="#0C1A1E" stroke="#E4A827" stroke-width="5"/>
+  <circle cx="256" cy="256" r="7" fill="#E4A827"/>
+</svg>

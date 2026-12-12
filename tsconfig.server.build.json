@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.server.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "noEmit": false,
+    "outDir": "build/server",
+    "rootDir": "src",
+    "sourceMap": false,
+    "declaration": false
+  },
+  "include": [
+    "src/types/**/*",
+    "src/game-rules/**/*",
+    "src/game-engine/**/*",
+    "src/ai/**/*",
+    "src/database/**/*",
+    "src/services/**/*",
+    "src/api/server.ts",
+    "src/api/routes/**/*"
+  ]
+}
