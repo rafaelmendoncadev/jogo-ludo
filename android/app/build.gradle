@@ -1,0 +1,70 @@
+import java.util.Properties
+
+plugins {
+    id("com.android.application")
+}
+
+def signingPropsFile = file("${System.getProperty('user.home')}/.config/jogo-ludo/signing.properties")
+def releaseSigningProps = new Properties()
+if (signingPropsFile.exists()) {
+    signingPropsFile.withInputStream { stream ->
+        releaseSigningProps.load(stream)
+    }
+}
+
+android {
+    namespace = "br.com.techzone.jogoludo"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "br.com.techzone.jogoludo"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 10000
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        if (signingPropsFile.exists()) {
+            release {
+                storeFile file(releaseSigningProps.getProperty("storeFile"))
+                storePassword releaseSigningProps.getProperty("storePassword")
+                keyAlias releaseSigningProps.getProperty("keyAlias")
+                keyPassword releaseSigningProps.getProperty("keyPassword")
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            shrinkResources = false
+            if (signingPropsFile.exists()) {
+                signingConfig = signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+        debug {
+            applicationIdSuffix = ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError = false
+    }
+}
+
+dependencies {
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("androidx.webkit:webkit:1.12.1")
+    implementation("androidx.core:core-splashscreen:1.0.1")
+}

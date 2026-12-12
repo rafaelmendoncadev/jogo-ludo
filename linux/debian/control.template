@@ -1,0 +1,11 @@
+Package: jogo-ludo
+Version: __VERSION__
+Section: games
+Priority: optional
+Architecture: amd64
+Maintainer: Rafael Mendonca <rafaelmendoncadev@users.noreply.github.com>
+Depends: libgtk-3-0t64 | libgtk-3-0, libnss3, libasound2t64 | libasound2, libgbm1, libdrm2, libxss1, libxtst6
+Description: Jogo de Ludo classico multiplataforma offline
+ Jogo de tabuleiro Ludo completo em portugues com modos contra computador
+ (3 niveis de IA), multiplayer local (2 a 4 jogadores), perfis personalizados,
+ estatisticas, historico e banco de dados SQLite local.

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Jogo de Ludo
+GenericName=Jogo de Tabuleiro Ludo
+Comment=Jogo de tabuleiro Ludo clássico com IA, multiplayer local e SQLite
+Exec=/usr/bin/jogo-ludo
+Icon=jogo-ludo
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=ludo;tabuleiro;jogo;dados;estrategia;
+StartupNotify=true
+StartupWMClass=jogo-ludo
