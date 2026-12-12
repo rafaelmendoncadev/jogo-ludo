@@ -73,3 +73,35 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-height: 540px) and (min-width: 560px) and (max-width: 1023px) {
+  .ludo-game-main {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+
+  .ludo-board-section {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .ludo-board-frame {
+    max-width: min(100%, calc(100dvh - 4.5rem));
+  }
+
+  .ludo-mobile-players {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ludo-dice-panel {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .ludo-players-panel,
+  .ludo-feed-panel {
+    grid-column: 1 / span 2;
+  }
+}

@@ -237,28 +237,55 @@ export const GamePage: React.FC<GamePageProps> = ({
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-3 sm:p-4 lg:min-h-0 lg:grid-cols-[270px_minmax(0,1fr)_300px] lg:items-center xl:grid-cols-[290px_minmax(0,1fr)_320px]">
-        <aside
-          aria-label="Jogadores da partida"
-          className="order-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:self-stretch lg:content-center"
+      <main className="ludo-game-main mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3 lg:min-h-0 lg:grid-cols-[270px_minmax(0,1fr)_300px] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-4 lg:p-4 xl:grid-cols-[290px_minmax(0,1fr)_320px]">
+        <section
+          aria-label="Identificação dos jogadores"
+          data-testid="mobile-players-strip"
+          className="ludo-mobile-players order-1 grid grid-cols-2 gap-1.5 lg:hidden"
         >
-          {game.players.map((player) => (
-            <PlayerHudCard
-              key={player.id}
-              player={player}
-              pieces={pieces}
-              isActiveTurn={
-                isPlayable && player.color === game.currentTurnColor
-              }
-            />
-          ))}
-        </aside>
+          {game.players.map((player) => {
+            const isActive = isPlayable && player.color === game.currentTurnColor;
+            const colorHex = PLAYER_COLOR_HEX[player.color];
+            const finishedCount = pieces.filter(
+              (p) => p.color === player.color && p.status === 'finished'
+            ).length;
+            return (
+              <div
+                key={`compact-${player.id}`}
+                style={{
+                  borderColor: isActive ? colorHex : 'rgba(255, 255, 255, 0.1)',
+                }}
+                className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 ${
+                  isActive ? 'bg-[#182D34]' : 'bg-[#122329]'
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: colorHex }}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate text-[13px] font-semibold text-[#F4F1EA]">
+                    {player.name}
+                  </span>
+                </div>
+                <span className="tabular-nums shrink-0 text-[13px] font-semibold text-[#E4A827]">
+                  {finishedCount}/4
+                </span>
+              </div>
+            );
+          })}
+        </section>
 
         <section
           aria-label="Tabuleiro de Ludo"
-          className="order-1 flex items-center justify-center lg:order-2 lg:min-h-0 lg:h-full"
+          data-testid="board-section"
+          className="ludo-board-section order-2 flex items-center justify-center lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:min-h-0 lg:h-full"
         >
-          <div className="aspect-square w-full max-w-[min(100%,calc(100vh-5.5rem))]">
+          <div
+            data-testid="board-frame"
+            className="ludo-board-frame aspect-square w-full max-w-[min(100%,calc(100dvh-16rem))] sm:max-w-[min(100%,calc(100dvh-16.5rem))] lg:max-w-[min(100%,calc(100vh-5.5rem))]"
+          >
             <LudoBoard
               pieces={pieces}
               players={game.players}
@@ -280,42 +307,74 @@ export const GamePage: React.FC<GamePageProps> = ({
           </div>
         </section>
 
-        <aside
-          aria-label="Controles e histórico da partida"
-          className="order-3 flex flex-col gap-3 lg:h-full lg:max-h-[calc(100vh-5rem)] lg:justify-center"
+        <section
+          aria-label="Área do dado"
+          data-testid="dice-panel"
+          className="ludo-dice-panel order-3 rounded-2xl border border-[#223B43] bg-[#122329] p-3 lg:col-start-3 lg:row-start-1 lg:p-4"
         >
-          <div className="rounded-2xl border border-[#223B43] bg-[#122329] p-4">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span
-                  className="inline-block h-3 w-3 rounded-full"
-                  style={{
-                    backgroundColor: PLAYER_COLOR_HEX[game.currentTurnColor],
-                  }}
-                  aria-hidden="true"
-                />
-                <span className="text-base font-semibold text-[#F4F1EA]">
-                  Vez de {activePlayer?.name ?? PLAYER_COLOR_LABELS[game.currentTurnColor]}
-                </span>
-              </div>
-              <span className="text-sm text-[#A5B8BE]">
-                {PLAYER_COLOR_LABELS[game.currentTurnColor]}
+          <div className="mb-2 flex items-center justify-between gap-2 lg:mb-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <span
+                className="inline-block h-3 w-3 shrink-0 rounded-full"
+                style={{
+                  backgroundColor: PLAYER_COLOR_HEX[game.currentTurnColor],
+                }}
+                aria-hidden="true"
+              />
+              <span className="truncate text-base font-semibold text-[#F4F1EA]">
+                Vez de {activePlayer?.name ?? PLAYER_COLOR_LABELS[game.currentTurnColor]}
               </span>
             </div>
-
-            <Dice3D
-              value={diceDisplayValue}
-              activeColor={game.currentTurnColor}
-              isRolling={isRolling}
-              canRoll={canRoll}
-              disabledReason={disabledReason}
-              enableKeyboardShortcut={canRoll && !pauseModalOpen}
-              onRoll={() => {
-                void roll();
-              }}
-            />
+            <span className="shrink-0 text-sm text-[#A5B8BE]">
+              {PLAYER_COLOR_LABELS[game.currentTurnColor]}
+            </span>
           </div>
 
+          <Dice3D
+            value={diceDisplayValue}
+            activeColor={game.currentTurnColor}
+            isRolling={isRolling}
+            canRoll={canRoll}
+            disabledReason={disabledReason}
+            enableKeyboardShortcut={canRoll && !pauseModalOpen}
+            onRoll={() => {
+              void roll();
+            }}
+          />
+
+          {eventBanner && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-2 rounded-lg border border-[#E4A827]/40 bg-[#182D34] px-3 py-1.5 text-center text-[13px] font-medium text-[#F4F1EA] lg:hidden"
+            >
+              {eventBanner.text}
+            </div>
+          )}
+        </section>
+
+        <aside
+          aria-label="Jogadores da partida"
+          data-testid="players-panel"
+          className="ludo-players-panel order-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:grid-cols-1 lg:self-stretch lg:content-center"
+        >
+          {game.players.map((player) => (
+            <PlayerHudCard
+              key={player.id}
+              player={player}
+              pieces={pieces}
+              isActiveTurn={
+                isPlayable && player.color === game.currentTurnColor
+              }
+            />
+          ))}
+        </aside>
+
+        <aside
+          aria-label="Histórico de jogadas"
+          data-testid="move-feed-panel"
+          className="ludo-feed-panel order-5 flex min-h-0 flex-col lg:col-start-3 lg:row-start-2 lg:max-h-full"
+        >
           <MoveFeed
             moves={recentMoves}
             players={game.players}

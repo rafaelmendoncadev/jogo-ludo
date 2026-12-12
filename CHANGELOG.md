@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes do **Jogo de Ludo** são registradas neste arquivo, seguindo versionamento semântico (`MAJOR.MINOR.PATCH`).
 
+## [1.0.1] - 2026-12-12
+
+### Corrigido e Aprimorado
+- **Layout responsivo mobile na tela de partida:** reposicionada a área do dado (`Dice3D` + botão `Lançar dado`) imediatamente abaixo do tabuleiro em smartphones (retrato e paisagem) e tablets, precedida por barra compacta dos jogadores, mantendo o dado visível sem necessidade de rolagem e preservando integralmente o layout de 3 colunas no desktop.
+- **Feed de últimas jogadas (`MoveFeed`):** corrigida a ordenação e recorte para exibir os 8 lances mais recentes em ordem decrescente.
+
 ## [1.0.0] - 2026-12-12
 
 ### Adicionado

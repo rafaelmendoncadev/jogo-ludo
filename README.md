@@ -2,7 +2,7 @@
 
 Jogo de tabuleiro **Ludo** completo, moderno e 100% offline, com armazenamento local em **SQLite**, inteligência artificial estratégica em três níveis, multiplayer local, histórico de partidas, estatísticas, sistema de backup/restauração e empacotamento nativo para **Linux Desktop (`.deb`)** e **Android (`.apk`)**.
 
-Versão atual: `1.0.0`  
+Versão atual: `1.0.1`  
 Repositório: https://github.com/rafaelmendoncadev/jogo-ludo
 
 ---
@@ -44,8 +44,8 @@ jogo-ludo/
 ├── scripts/              # Automação de build, testes, validação e release
 ├── tests/                # Suíte de testes automatizados (Vitest + Supertest)
 ├── dist/
-│   ├── linux/            # Instalador jogo-ludo_1.0.0_amd64.deb
-│   ├── android/          # Instalador jogo-ludo-1.0.0.apk
+│   ├── linux/            # Instalador jogo-ludo_1.0.1_amd64.deb
+│   ├── android/          # Instalador jogo-ludo-1.0.1.apk
 │   └── README-DISTRIBUICAO.md
 ├── CHANGELOG.md
 └── README.md

@@ -66,7 +66,7 @@ export const MoveFeed: React.FC<MoveFeedProps> = ({
   className = '',
 }) => {
   const reducedMotion = Boolean(useReducedMotion());
-  const visibleMoves = moves.slice(0, maxItems);
+  const visibleMoves = moves.slice(-maxItems).reverse();
 
   return (
     <div className={`space-y-3 ${className}`}>

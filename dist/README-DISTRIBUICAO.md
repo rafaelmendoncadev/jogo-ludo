@@ -1,6 +1,6 @@
 # Guia de Distribuição — Jogo de Ludo
 
-Versão atual: `1.0.0`  
+Versão atual: `1.0.1`  
 Repositório oficial: https://github.com/rafaelmendoncadev/jogo-ludo
 
 ---
@@ -9,8 +9,8 @@ Repositório oficial: https://github.com/rafaelmendoncadev/jogo-ludo
 
 | Plataforma | Arquivo | Arquitetura / SDK |
 |---|---|---|
-| Linux Desktop | `dist/linux/jogo-ludo_1.0.0_amd64.deb` | `amd64` (x86_64) — Debian / Ubuntu / Linux Mint |
-| Android | `dist/android/jogo-ludo-1.0.0.apk` | Android 7.0+ (API 24+) — `universal` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) |
+| Linux Desktop | `dist/linux/jogo-ludo_1.0.1_amd64.deb` | `amd64` (x86_64) — Debian / Ubuntu / Linux Mint |
+| Android | `dist/android/jogo-ludo-1.0.1.apk` | Android 7.0+ (API 24+) — `universal` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) |
 
 Os instaladores binários também são publicados nas **GitHub Releases** do projeto.
 
@@ -21,7 +21,7 @@ Os instaladores binários também são publicados nas **GitHub Releases** do pro
 ### Instalação pelo pacote `.deb`
 
 ```bash
-sudo apt install ./dist/linux/jogo-ludo_1.0.0_amd64.deb
+sudo apt install ./dist/linux/jogo-ludo_1.0.1_amd64.deb
 ```
 
 Ou utilizando o script automatizado (que também cria o atalho na Área de trabalho):
@@ -51,12 +51,12 @@ A desinstalação remove o aplicativo em `/opt/jogo-ludo`, `/usr/bin/jogo-ludo` 
 
 ## 2. Como instalar no Android
 
-1. Baixe ou copie o arquivo `dist/android/jogo-ludo-1.0.0.apk` para o aparelho Android.
+1. Baixe ou copie o arquivo `dist/android/jogo-ludo-1.0.1.apk` para o aparelho Android.
 2. Abra o arquivo `.apk` no gerenciador de arquivos e autorize a instalação de apps desconhecidos para o gerenciador utilizado, se solicitado.
 3. Ou instale via computador com ADB:
 
 ```bash
-adb install -r dist/android/jogo-ludo-1.0.0.apk
+adb install -r dist/android/jogo-ludo-1.0.1.apk
 ```
 
 ### Atualizar no Android
